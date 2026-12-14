@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextRole — Verified Daily Job Openings & Off-Campus Drives</title>
+  <meta name="description" content="Find your NextRole. Verified daily IT, Freshers, Work From Home, Internship, and Government job openings with direct apply links." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              900: '#1E3A8A',
+            },
+            slate: {
+              850: '#1E293B',
+              900: '#0F172A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & subtle utility styles */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .ad-pattern {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-extrabold tracking-tight text-slate-900">Next<span class="text-blue-600">Role</span></span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                Verified
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block leading-none">Daily Career & Off-Campus Portal</p>
+          </div>
+        </a>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a href="#social-alerts" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-100 transition-colors">
+            <svg class="w-4 h-4 text-pink-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@nextrole</span>
+          </a>
+
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] shadow-sm shadow-blue-600/20 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Post a Job <span class="hidden sm:inline opacity-85 font-normal">(Admin)</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="bg-gradient-to-b from-white via-blue-50/40 to-slate-50 border-b border-slate-200/80 pt-8 pb-10 sm:pt-12 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Updated Daily • Direct Official Links • 100% Free for Job Seekers
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Find Your <span class="text-blue-600">NextRole</span> — Verified Daily Job Openings & Off-Campus Drives
+        </h1>
+
+        <p class="mt-3.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Curated opportunities across IT & Software, Freshers Off-Campus, Work From Home, Internships, Engineering, and Government sectors. Click any role to view eligibility and apply directly.
+        </p>
+
+        <!-- Search & Location Filter Bar -->
+        <div class="mt-7 bg-white p-2 sm:p-2.5 rounded-2xl shadow-lg shadow-slate-200/60 border border-slate-200 flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1 flex items-center">
+            <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search role, company, or skill (e.g., Developer, Analyst, Remote)..."
+              class="w-full px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent"
+            />
+            <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden mr-2 text-slate-400 hover:text-slate-600 p-1" title="Clear search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="hidden sm:block w-px bg-slate-200 my-1.5"></div>
+
+          <div class="relative sm:w-52 flex items-center border-t sm:border-t-0 border-slate-100 pt-2 sm:pt-0">
+            <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <select id="location-filter" class="w-full px-2.5 py-2.5 text-sm text-slate-700 font-medium bg-transparent focus:outline-none cursor-pointer">
+              <option value="ALL">All Locations</option>
+              <option value="Remote">Work From Home / Remote</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pan India">Pan India</option>
+            </select>
+          </div>
+
+          <button onclick="applyFilters()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors shadow-sm cursor-pointer">
+            Search Jobs
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto text-center">
+          <div class="bg-white/80 rounded-xl py-2.5 px-3 border border-slate-200/70">
+            <div id="stat-openings" class="text-lg sm:text-xl font-extrabold text-slate-900">8+</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-500">Active Openings</div>
+          </div>
+          <div class="bg-white/80 rounded-xl py-2.5 px-3 border border-slate-200/70">
+            <div class="text-lg sm:text-xl font-extrabold text-blue-600">100%</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-500">Verified Companies</div>
+          </div>
+          <div class="bg-white/80 rounded-xl py-2.5 px-3 border border-slate-200/70">
+            <div class="text-lg sm:text-xl font-extrabold text-emerald-600">Daily</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-500">Fresh Updates</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start md:justify-center" id="category-pills">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOP LEADERBOARD AD BANNER (728x90 Responsive) ================= -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="w-full max-w-[728px] mx-auto bg-white border border-dashed border-slate-300 rounded-xl p-2.5 ad-pattern flex flex-col items-center justify-center min-h-[90px] text-center relative overflow-hidden">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 bg-white/90 px-2 py-0.5 rounded border border-slate-200 mb-1">
+        Advertisement • AdSense Leaderboard (728×90)
+      </span>
+      <div class="flex flex-wrap items-center justify-center gap-3 px-2">
+        <span class="text-xs sm:text-sm font-semibold text-slate-700">🚀 Upgrade Your Tech Career with Industry-Recognized Certifications</span>
+        <a href="#affiliate-promo" class="text-xs font-bold text-blue-600 hover:underline bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+          Explore Courses →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT: JOB FEED + SIDEBAR ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Job Listings Feed (8 Cols on Desktop) -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Results Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900" id="feed-heading">Latest Job Openings</h2>
+            <p class="text-xs sm:text-sm text-slate-500" id="results-count">Showing 8 verified jobs</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-xs font-medium text-slate-500">Sort by:</label>
+            <select id="sort-select" onchange="applyFilters()" class="text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-blue-500 cursor-pointer">
+              <option value="newest">Newest First</option>
+              <option value="company">Company (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Job Cards Container -->
+        <div id="jobs-container" class="space-y-4">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Right Column: Sticky Sidebar (4 Cols on Desktop) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-22">
+
+        <!-- Card 1: Instagram & Facebook Community Alerts -->
+        <div id="social-alerts" class="bg-gradient-to-br from-slate-900 via-slate-850 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-800">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-blue-300 text-[11px] font-semibold mb-3">
+            <span>⚡ Instant Job Link Delivery</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug">Never Miss an Off-Campus Drive!</h3>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Follow <strong class="text-white">@nextrole</strong> on Instagram & <strong class="text-white">NextRole</strong> on Facebook. Comment <span class="px-1.5 py-0.5 rounded bg-blue-600/40 text-blue-200 font-mono text-xs">"LINK"</span> on any job reel/post to receive the direct apply URL in your DM!
+          </p>
+
+          <div class="mt-4 space-y-2.5">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-amber-500 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Follow @nextrole on Instagram</span>
+            </a>
+
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-sm shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+              <span>Follow NextRole on Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Sidebar Display Ad Unit (300x250 Medium Rectangle) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="w-full max-w-[300px] min-h-[250px] mx-auto bg-slate-50 border border-dashed border-slate-300 rounded-xl ad-pattern flex flex-col items-center justify-between p-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-200">
+              Sponsored Ad • 300×250
+            </span>
+            <div class="my-2">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-2.5 font-extrabold text-lg">
+                Ad
+              </div>
+              <h4 class="text-sm font-bold text-slate-800">Google AdSense / Direct Sponsor Slot</h4>
+              <p class="text-xs text-slate-500 mt-1">High-CTR sidebar placement visible across desktop & mobile.</p>
+            </div>
+            <span class="text-[11px] text-blue-600 font-semibold">Your Ad Banner Here</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Resume & Interview Prep Affiliate Monetization Card -->
+        <div id="affiliate-promo" class="bg-white border border-blue-200/80 rounded-2xl p-5 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+              Career Booster • Partner
+            </span>
+            <span class="text-xs text-slate-400">Recommended</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Get Shortlisted 3× Faster with an ATS-Ready Resume</h3>
+          <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+            75% of fresher & tech resumes get rejected by automated ATS filters. Check your resume score or build a recruiter-approved CV in 5 minutes.
+          </p>
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+            <li class="flex items-center gap-2">
+              <span class="text-emerald-600 font-bold">✓</span> Free ATS Keyword Score Check
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-emerald-600 font-bold">✓</span> Top 100 HR & Coding Interview Q&A
+            </li>
+          </ul>
+          <button onclick="showToast('Affiliate link ready! Replace with your Partner Referral URL.', 'info')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs sm:text-sm border border-blue-200 transition-colors cursor-pointer">
+            Check Resume Score Free →
+          </button>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER (AdSense Policy Pages Ready) ================= -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">N</div>
+            <span class="text-lg font-extrabold text-slate-900">Next<span class="text-blue-600">Role</span></span>
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-slate-500 max-w-md leading-relaxed">
+            NextRole is an independent career discovery platform sharing verified daily job openings, off-campus recruitment drives, internships, and government notifications for students and professionals.
+          </p>
+          <p class="mt-3 text-[11px] text-slate-400">
+            <strong>Disclaimer:</strong> NextRole never charges any fee from candidates for job applications. Always verify details on the official company career portal before applying.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Quick Categories</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+            <li><a href="#" onclick="selectCategory('Freshers'); return false;" class="hover:text-blue-600">Freshers Off-Campus</a></li>
+            <li><a href="#" onclick="selectCategory('Work From Home'); return false;" class="hover:text-blue-600">Work From Home Jobs</a></li>
+            <li><a href="#" onclick="selectCategory('IT & Software'); return false;" class="hover:text-blue-600">IT & Software Roles</a></li>
+            <li><a href="#" onclick="selectCategory('Govt Jobs'); return false;" class="hover:text-blue-600">Government & Bank Jobs</a></li>
+            <li><a href="#" onclick="selectCategory('Internships'); return false;" class="hover:text-blue-600">Paid Internships</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Legal & Connect</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+            <li><button onclick="openInfoModal('about')" class="hover:text-blue-600 cursor-pointer">About NextRole</button></li>
+            <li><button onclick="openInfoModal('privacy')" class="hover:text-blue-600 cursor-pointer">Privacy Policy</button></li>
+            <li><button onclick="openInfoModal('disclaimer')" class="hover:text-blue-600 cursor-pointer">Disclaimer & Terms</button></li>
+            <li><button onclick="openInfoModal('contact')" class="hover:text-blue-600 cursor-pointer">Contact Us</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="current-year">2026</span> NextRole Career Portal. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-pink-600 font-medium">Instagram (@nextrole)</a>
+          <span>•</span>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 font-medium">Facebook (NextRole)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: JOB DETAIL & EASY APPLY ================= -->
+  <div id="job-detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <!-- Backdrop -->
+      <div onclick="closeJobModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"></div>
+
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <!-- Modal Panel -->
+      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full border border-slate-200">
+        <!-- Top Bar -->
+        <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="modal-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">IT & Software</span>
+            <span id="modal-posted-time" class="text-xs text-slate-500">Posted 2 hours ago</span>
+          </div>
+          <button onclick="closeJobModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-5 sm:px-6 py-5 max-h-[80vh] overflow-y-auto space-y-5">
+          <!-- Title & Company -->
+          <div class="flex items-start gap-4">
+            <div id="modal-company-avatar" class="w-14 h-14 rounded-2xl bg-blue-600 text-white font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">
+              TC
+            </div>
+            <div>
+              <h3 id="modal-job-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Job Title</h3>
+              <p id="modal-company-name" class="text-sm sm:text-base font-semibold text-blue-600 mt-0.5">Company Name</p>
+            </div>
+          </div>
+
+          <!-- Key Highlights Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
+            <div>
+              <span class="text-slate-400 block">Location</span>
+              <span id="modal-location" class="font-bold text-slate-800 mt-0.5 block">Bengaluru</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Salary / CTC</span>
+              <span id="modal-salary" class="font-bold text-emerald-700 mt-0.5 block">₹6.5 LPA</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Experience</span>
+              <span id="modal-experience" class="font-bold text-slate-800 mt-0.5 block">0–2 Years</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Apply By</span>
+              <span id="modal-deadline" class="font-bold text-rose-600 mt-0.5 block">30 Dec 2026</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1.5">Role Overview</h4>
+            <p id="modal-description" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Eligibility & Skills -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">Eligibility & Required Skills</h4>
+            <div id="modal-skills" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Action Buttons: Official Portal + Share -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a id="modal-official-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all">
+              <span>Apply on Official Company Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button id="modal-share-btn" type="button" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+              <span>Copy Caption / Link</span>
+            </button>
+          </div>
+
+          <!-- Internal Quick Apply Form -->
+          <div class="border-t border-slate-200 pt-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Quick Express Application (NextRole Direct)</h4>
+                <p class="text-xs text-slate-500">Submit your profile for recruiter shortlist alerts.</p>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Instant</span>
+            </div>
+
+            <form id="quick-apply-form" onsubmit="handleQuickApply(event)" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                  <input type="text" id="apply-name" required placeholder="e.g., Rahul Sharma" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                  <input type="email" id="apply-email" required placeholder="rahul@example.com" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                  <input type="tel" id="apply-phone" required placeholder="+91 98765 43210" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Resume / LinkedIn URL *</label>
+                  <input type="url" id="apply-resume" required placeholder="https://drive.google.com/..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Short Note / Graduation Year (Optional)</label>
+                <input type="text" id="apply-note" placeholder="B.Tech CSE 2026, skilled in Java & React" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+                Submit Quick Application
+              </button>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="quick-apply-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+              <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2 font-bold text-lg">✓</div>
+              <h5 class="text-sm font-bold text-emerald-900">Application Received!</h5>
+              <p class="text-xs text-emerald-700 mt-1">We have recorded your interest. Also click <strong>"Apply on Official Company Portal"</strong> above to complete the employer's form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ADMIN / OWNER POST A JOB PANEL ================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="admin-modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div onclick="closeAdminModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl w-full border border-slate-200">
+        <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h3 id="admin-modal-title" class="text-base sm:text-lg font-bold">NextRole Owner Panel — Post a New Job</h3>
+            <p class="text-xs text-slate-300">Publishes immediately to your website & generates an Instagram/FB caption.</p>
+          </div>
+          <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="admin-job-form" onsubmit="handleCreateJob(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Job Title *</label>
+              <input type="text" id="new-title" required placeholder="e.g., Associate Software Engineer" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Company / Organization *</label>
+              <input type="text" id="new-company" required placeholder="e.g., Infosys / TCS / SBI" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+              <select id="new-category" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 bg-white">
+                <option value="Freshers">Freshers</option>
+                <option value="IT & Software">IT & Software</option>
+                <option value="Work From Home">Work From Home</option>
+                <option value="Govt Jobs">Govt Jobs</option>
+                <option value="Internships">Internships</option>
+                <option value="Engineering">Engineering</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Location *</label>
+              <input type="text" id="new-location" required placeholder="e.g., Remote / Bengaluru" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Salary / Stipend *</label>
+              <input type="text" id="new-salary" required placeholder="e.g., ₹4.5 - 6 LPA" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Experience / Batch *</label>
+              <input type="text" id="new-experience" required placeholder="e.g., Freshers (2025/2026)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Official Apply URL *</label>
+              <input type="url" id="new-url" required placeholder="https://careers.company.com/job" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Skills / Eligibility Tags (Comma separated)</label>
+            <input type="text" id="new-skills" placeholder="e.g., Any Graduate, Python, SQL, Communication" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Job Description & Key Responsibilities *</label>
+            <textarea id="new-description" rows="3" required placeholder="Enter role summary, eligibility criteria, and selection process..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <button type="button" onclick="resetDemoData()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer">
+                Reset Demo Data
+              </button>
+              <button type="button" onclick="exportJobsJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer">
+                Copy JSON Backup
+              </button>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer">
+              Publish Job Live
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: LEGAL / ADSENSE INFO PAGES ================= -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div onclick="closeInfoModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+      <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 z-10">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <h3 id="info-modal-title" class="text-lg font-bold text-slate-900">About NextRole</h3>
+          <button onclick="closeInfoModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="info-modal-body" class="mt-4 text-sm text-slate-600 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto"></div>
+        <div class="mt-5 text-right">
+          <button onclick="closeInfoModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+  <script>
+    // 1. DEFAULT PRE-POPULATED REALISTIC JOB LISTINGS
+    const DEFAULT_JOBS = [
+      {
+        id: "job-101",
+        title: "Software Developer Trainee (2025/2026 Batch)",
+        company: "Cognizant Technology Solutions",
+        badgeColor: "bg-blue-600",
+        category: "Freshers",
+        location: "Bengaluru / Hyderabad / Pune",
+        salary: "₹4.0 - ₹6.75 LPA",
+        experience: "0–1 Years (Freshers)",
+        posted: "2 hours ago",
+        deadline: "28 Dec 2026",
+        officialUrl: "https://careers.cognizant.com",
+        skills: ["B.E / B.Tech / MCA", "Java or Python", "SQL", "Problem Solving"],
+        description: "Cognizant is hiring enthusiastic graduates for the Software Developer Trainee role across major IT hubs.\n\nKey Responsibilities:\n• Design, develop, and test scalable enterprise applications.\n• Collaborate with agile product teams on cloud-native solutions.\n• Participate in structured technical bootcamps and mentorship programs."
+      },
+      {
+        id: "job-102",
+        title: "Remote Customer Support Associate (Chat & Email)",
+        company: "Concentrix Global Services",
+        badgeColor: "bg-emerald-600",
+        category: "Work From Home",
+        location: "Remote (Work From Home)",
+        salary: "₹2.8 - ₹3.6 LPA",
+        experience: "0–2 Years",
+        posted: "4 hours ago",
+        deadline: "31 Dec 2026",
+        officialUrl: "https://jobs.concentrix.com",
+        skills: ["12th Pass / Any Graduate", "Fluent English", "Laptop & Broadband", "Customer Empathy"],
+        description: "Work from the comfort of your home supporting international e-commerce customers via chat and email.\n\nKey Responsibilities:\n• Resolve customer inquiries accurately within SLA timelines.\n• Document ticket resolutions in CRM tools.\n• Rotational shifts with 5-day working week and paid training."
+      },
+      {
+        id: "job-103",
+        title: "Junior Data Analyst — Business Intelligence",
+        company: "Deloitte USI",
+        badgeColor: "bg-indigo-600",
+        category: "IT & Software",
+        location: "Hyderabad / Bengaluru",
+        salary: "₹6.5 - ₹8.2 LPA",
+        experience: "0–2 Years",
+        posted: "6 hours ago",
+        deadline: "25 Dec 2026",
+        officialUrl: "https://www2.deloitte.com/ui/en/careers.html",
+        skills: ["SQL", "Excel", "Power BI / Tableau", "Python Basics", "Any Graduate"],
+        description: "Join Deloitte's Advisory Analytics team to transform complex datasets into actionable executive insights.\n\nKey Responsibilities:\n• Build automated KPI dashboards using Power BI and SQL.\n• Clean, validate, and model large business datasets.\n• Present weekly performance trends to global stakeholders."
+      },
+      {
+        id: "job-104",
+        title: "Graduate Apprentice Trainee (All India)",
+        company: "State Bank of India (SBI)",
+        badgeColor: "bg-sky-700",
+        category: "Govt Jobs",
+        location: "Pan India",
+        salary: "₹15,000 - ₹19,000 / month",
+        experience: "Freshers (Age 20–28)",
+        posted: "9 hours ago",
+        deadline: "05 Jan 2027",
+        officialUrl: "https://sbi.co.in/web/careers",
+        skills: ["Any Bachelor's Degree", "Local Language Proficiency", "Basic Computer Knowledge"],
+        description: "Applications are invited from eligible Indian graduates for engagement as Apprentices under the Apprentices Act, 1961.\n\nSelection Process:\n• Online Written Test (General Awareness, Quantitative Aptitude, Reasoning, English).\n• Test of Local Language & Document Verification."
+      },
+      {
+        id: "job-105",
+        title: "UI/UX Design Intern (Paid + PPO)",
+        company: "Razorpay",
+        badgeColor: "bg-violet-600",
+        category: "Internships",
+        location: "Bengaluru / Hybrid",
+        salary: "₹35,000 / month Stipend",
+        experience: "Students / 2026–2027 Batch",
+        posted: "12 hours ago",
+        deadline: "24 Dec 2026",
+        officialUrl: "https://razorpay.com/jobs/",
+        skills: ["Figma", "Design Systems", "Wireframing", "Portfolio Required"],
+        description: "Work alongside Razorpay's core fintech product designers to craft seamless payment checkout experiences.\n\nPerks & Benefits:\n• ₹35,000 monthly stipend + free meals & MacBook.\n• High conversion opportunity to Full-Time Product Designer (PPO)."
+      },
+      {
+        id: "job-106",
+        title: "Operations & Logistics Executive",
+        company: "Amazon India",
+        badgeColor: "bg-amber-600",
+        category: "Freshers",
+        location: "Mumbai / Delhi NCR / Bengaluru",
+        salary: "₹4.2 - ₹5.5 LPA",
+        experience: "0–3 Years",
+        posted: "1 day ago",
+        deadline: "30 Dec 2026",
+        officialUrl: "https://www.amazon.jobs/en/",
+        skills: ["Any Graduate", "MS Excel", "People Management", "Analytical Mindset"],
+        description: "Lead fulfillment center shift operations and ensure fast, defect-free customer deliveries.\n\nKey Responsibilities:\n• Manage inbound/outbound inventory workflows and associate productivity.\n• Drive continuous process improvements using lean methodologies."
+      },
+      {
+        id: "job-107",
+        title: "Content Moderator & Trust Safety Analyst",
+        company: "Accenture Operations",
+        badgeColor: "bg-purple-600",
+        category: "Work From Home",
+        location: "Remote / Mumbai",
+        salary: "₹3.2 - ₹4.4 LPA",
+        experience: "0–2 Years",
+        posted: "1 day ago",
+        deadline: "02 Jan 2027",
+        officialUrl: "https://www.accenture.com/in-en/careers",
+        skills: ["Any Graduate", "Attention to Detail", "Social Media Familiarity", "English Comprehension"],
+        description: "Help keep global digital communities safe by reviewing user-generated content against platform safety policies.\n\nKey Responsibilities:\n• Evaluate text, image, and video submissions with high accuracy.\n• Identify emerging abuse trends and escalate policy gaps."
+      },
+      {
+        id: "job-108",
+        title: "Graduate Engineer Trainee — Mechanical & Manufacturing",
+        company: "Larsen & Toubro (L&T)",
+        badgeColor: "bg-teal-600",
+        category: "Engineering",
+        location: "Pune / Chennai / Mumbai",
+        salary: "₹6.0 - ₹7.0 LPA",
+        experience: "0–1 Years (2025/2026 B.E/B.Tech)",
+        posted: "2 days ago",
+        deadline: "04 Jan 2027",
+        officialUrl: "https://www.larsentoubro.com/corporate/careers/",
+        skills: ["B.E/B.Tech Mechanical", "AutoCAD / SolidWorks", "65%+ Academics", "Manufacturing"],
+        description: "L&T Heavy Engineering is recruiting Graduate Engineer Trainees for design, quality assurance, and plant execution roles.\n\nKey Responsibilities:\n• Assist senior engineers in CAD modeling, BOM verification, and shop-floor quality inspections.\n• Structured 12-month rotational engineering leadership track."
+      }
+    ];
+
+    const CATEGORIES = [
+      "All Jobs",
+      "Freshers",
+      "Work From Home",
+      "IT & Software",
+      "Govt Jobs",
+      "Internships",
+      "Engineering"
+    ];
+
+    const STORAGE_KEY = "nextrole_jobs_v1";
+    let jobs = [];
+    let selectedCategory = "All Jobs";
+    let activeJobId = null;
+
+    // 2. INITIALIZE APP
+    function initApp() {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      loadJobsFromStorage();
+      renderCategoryPills();
+      applyFilters();
+
+      // Real-time search listeners
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", () => {
+        document.getElementById("clear-search-btn").classList.toggle("hidden", !searchInput.value);
+        applyFilters();
+      });
+
+      document.getElementById("location-filter").addEventListener("change", applyFilters);
+    }
+
+    function loadJobsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            jobs = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Storage unavailable, using default jobs", e);
+      }
+      jobs = [...DEFAULT_JOBS];
+      saveJobsToStorage();
+    }
+
+    function saveJobsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+      } catch (e) {
+        console.warn("Could not save to localStorage", e);
+      }
+    }
+
+    // 3. RENDER CATEGORY PILLS
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === selectedCategory;
+        const activeClasses = "bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20";
+        const inactiveClasses = "bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:text-blue-600";
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${isActive ? activeClasses : inactiveClasses}">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
+      applyFilters();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategory = "All Jobs";
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      document.getElementById("location-filter").value = "ALL";
+      document.getElementById("sort-select").value = "newest";
+      renderCategoryPills();
+      applyFilters();
+    }
+
+    // 4. FILTER & RENDER JOB CARDS (WITH IN-FEED NATIVE AD)
+    function applyFilters() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const locFilter = document.getElementById("location-filter").value.toLowerCase();
+      const sortBy = document.getElementById("sort-select").value;
+
+      let filtered = jobs.filter(job => {
+        const matchCategory = selectedCategory === "All Jobs" || job.category === selectedCategory;
+        const matchLocation = locFilter === "all" || job.location.toLowerCase().includes(locFilter);
+        const matchQuery = !query ||
+          job.title.toLowerCase().includes(query) ||
+          job.company.toLowerCase().includes(query) ||
+          job.location.toLowerCase().includes(query) ||
+          job.category.toLowerCase().includes(query) ||
+          (job.skills && job.skills.some(s => s.toLowerCase().includes(query)));
+
+        return matchCategory && matchLocation && matchQuery;
+      });
+
+      if (sortBy === "company") {
+        filtered.sort((a, b) => a.company.localeCompare(b.company));
+      }
+
+      document.getElementById("stat-openings").textContent = `${jobs.length}+`;
+      document.getElementById("feed-heading").textContent = selectedCategory === "All Jobs" ? "Latest Job Openings" : `${selectedCategory} Openings`;
+      document.getElementById("results-count").textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? "job" : "jobs"}`;
+
+      renderJobFeed(filtered);
+    }
+
+    function getCompanyInitials(company) {
+      return company
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0])
+        .join("")
+        .toUpperCase();
+    }
+
+    function renderJobFeed(list) {
+      const container = document.getElementById("jobs-container");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">No matching jobs found</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Try clearing your search keywords or switching to "All Jobs".</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 cursor-pointer">
+              Reset All Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      list.forEach((job, index) => {
+        const initials = getCompanyInitials(job.company);
+        const badgeBg = job.badgeColor || "bg-blue-600";
+
+        html += `
+          <article class="bg-white rounded-2xl border border-slate-200/90 hover:border-blue-300 p-5 shadow-xs hover:shadow-md transition-all group">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-xl ${badgeBg} text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-xs">
+                  ${initials}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+                      ${escapeHtml(job.category)}
+                    </span>
+                    <span class="text-xs text-slate-400">• ${escapeHtml(job.posted)}</span>
+                  </div>
+                  <h3 onclick="openJobModal('${job.id}')" class="mt-1.5 text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors cursor-pointer leading-snug">
+                    ${escapeHtml(job.title)}
+                  </h3>
+                  <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">${escapeHtml(job.company)}</p>
+                </div>
+              </div>
+
+              <!-- Share Button -->
+              <button onclick="copySocialShareText('${job.id}')" title="Copy Instagram/WhatsApp Share Text" class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 hover:text-blue-600 bg-slate-50 hover:bg-blue-50 border border-slate-200/80 transition-colors cursor-pointer shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+                <span>Share</span>
+              </button>
+            </div>
+
+            <!-- Metadata Row -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
+                <span class="inline-flex items-center gap-1 font-medium">
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  ${escapeHtml(job.location)}
+                </span>
+                <span class="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ${escapeHtml(job.salary)}
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                  ${escapeHtml(job.experience)}
+                </span>
+              </div>
+
+              <button onclick="openJobModal('${job.id}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer">
+                <span>View Details & Apply</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+
+        // Insert In-Feed Native Ad after the 3rd job card
+        if (index === 2) {
+          html += `
+            <div class="bg-white border border-dashed border-blue-300 rounded-2xl p-4 sm:p-5 ad-pattern flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-xs shrink-0 border border-blue-200">
+                  AD
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sponsored • In-Feed Native Ad Slot</span>
+                  <h4 class="text-sm font-bold text-slate-900">Full-Stack Web & Data Analytics Bootcamp — Pay After Placement</h4>
+                  <p class="text-xs text-slate-600">Ideal for 2024–2026 graduates looking to land 6+ LPA tech roles.</p>
+                </div>
+              </div>
+              <button onclick="showToast('Native Ad clicked! Connect Google AdSense In-Feed unit here.', 'info')" class="w-full sm:w-auto shrink-0 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Learn More
+              </button>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 5. JOB DETAIL & EASY APPLY MODAL
+    function openJobModal(jobId) {
+      const job = jobs.find(j => j.id === jobId);
+      if (!job) return;
+      activeJobId = jobId;
+
+      document.getElementById("modal-category-badge").textContent = job.category;
+      document.getElementById("modal-posted-time").textContent = `Posted ${job.posted}`;
+      const avatar = document.getElementById("modal-company-avatar");
+      avatar.textContent = getCompanyInitials(job.company);
+      avatar.className = `w-14 h-14 rounded-2xl ${job.badgeColor || "bg-blue-600"} text-white font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm`;
+
+      document.getElementById("modal-job-title").textContent = job.title;
+      document.getElementById("modal-company-name").textContent = job.company;
+      document.getElementById("modal-location").textContent = job.location;
+      document.getElementById("modal-salary").textContent = job.salary;
+      document.getElementById("modal-experience").textContent = job.experience;
+      document.getElementById("modal-deadline").textContent = job.deadline || "Apply ASAP";
+      document.getElementById("modal-description").textContent = job.description;
+
+      const skillsContainer = document.getElementById("modal-skills");
+      const skillsList = job.skills && job.skills.length ? job.skills : ["Any Graduate", "Good Communication"];
+      skillsContainer.innerHTML = skillsList.map(skill =>
+        `<span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(skill)}</span>`
+      ).join("");
+
+      const officialLink = document.getElementById("modal-official-link");
+      officialLink.href = job.officialUrl || "#";
+
+      document.getElementById("modal-share-btn").onclick = () => copySocialShareText(job.id);
+
+      // Reset Quick Apply form state
+      document.getElementById("quick-apply-form").reset();
+      document.getElementById("quick-apply-form").classList.remove("hidden");
+      document.getElementById("quick-apply-success").classList.add("hidden");
+
+      document.getElementById("job-detail-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeJobModal() {
+      document.getElementById("job-detail-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function handleQuickApply(e) {
+      e.preventDefault();
+      const name = document.getElementById("apply-name").value.trim();
+      if (!name) return;
+
+      document.getElementById("quick-apply-form").classList.add("hidden");
+      document.getElementById("quick-apply-success").classList.remove("hidden");
+      showToast(`Application submitted for ${name}!`, "success");
+    }
+
+    // 6. SOCIAL SHARE / AUTO-DM CAPTION COPIER
+    function copySocialShareText(jobId) {
+      const job = jobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      const pageUrl = window.location.href.split("#")[0];
+      const shareText =
+        `🚨 HIRING ALERT: ${job.company} is hiring for ${job.title}!\n` +
+        `📍 Location: ${job.location}\n` +
+        `💰 CTC/Stipend: ${job.salary}\n` +
+        `🎓 Eligibility: ${job.experience}\n\n` +
+        `👉 Apply Direct Link: ${pageUrl}#${job.id}\n` +
+        `Follow @nextrole for daily verified jobs!`;
+
+      copyToClipboard(shareText);
+      showToast("Job post & link copied! Ready to paste in IG/FB DM or WhatsApp.", "success");
+    }
+
+    function copyToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 7. OWNER / ADMIN PANEL LOGIC
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function handleCreateJob(e) {
+      e.preventDefault();
+      const colors = ["bg-blue-600", "bg-indigo-600", "bg-emerald-600", "bg-violet-600", "bg-sky-700"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+      const rawSkills = document.getElementById("new-skills").value.trim();
+      const skillsArr = rawSkills ? rawSkills.split(",").map(s => s.trim()).filter(Boolean) : ["Any Graduate"];
+
+      const newJob = {
+        id: "job-" + Date.now(),
+        title: document.getElementById("new-title").value.trim(),
+        company: document.getElementById("new-company").value.trim(),
+        badgeColor: randomColor,
+        category: document.getElementById("new-category").value,
+        location: document.getElementById("new-location").value.trim(),
+        salary: document.getElementById("new-salary").value.trim(),
+        experience: document.getElementById("new-experience").value.trim(),
+        posted: "Just now",
+        deadline: "Apply ASAP",
+        officialUrl: document.getElementById("new-url").value.trim(),
+        skills: skillsArr,
+        description: document.getElementById("new-description").value.trim()
+      };
+
+      jobs.unshift(newJob);
+      saveJobsToStorage();
+      document.getElementById("admin-job-form").reset();
+      closeAdminModal();
+      resetFilters();
+      showToast(`Published "${newJob.title}" live on NextRole!`, "success");
+    }
+
+    function resetDemoData() {
+      jobs = [...DEFAULT_JOBS];
+      saveJobsToStorage();
+      closeAdminModal();
+      resetFilters();
+      showToast("Demo job listings restored.", "info");
+    }
+
+    function exportJobsJSON() {
+      copyToClipboard(JSON.stringify(jobs, null, 2));
+      showToast("All job listings JSON copied to clipboard!", "success");
+    }
+
+    // 8. LEGAL / ADSENSE INFO MODALS
+    function openInfoModal(type) {
+      const titleEl = document.getElementById("info-modal-title");
+      const bodyEl = document.getElementById("info-modal-body");
+
+      const contentMap = {
+        about: {
+          title: "About NextRole",
+          body: `<p><strong>NextRole</strong> is a free, community-driven career portal dedicated to bridging the gap between talented freshers, graduates, and verified hiring organizations.</p>
+                 <p>Every day, we curate genuine off-campus recruitment drives, work-from-home opportunities, paid internships, and government notifications so candidates can apply directly without middlemen or fake promises.</p>`
+        },
+        privacy: {
+          title: "Privacy Policy",
+          body: `<p>At <strong>NextRole</strong>, we respect your privacy. We do not sell your personal information to third parties.</p>
+                 <p><strong>Cookies & Advertising:</strong> We may use third-party advertising partners (such as Google AdSense) that use cookies to serve relevant ads based on your visits to this and other websites. You can opt out of personalized advertising through Google Ads Settings.</p>
+                 <p><strong>External Links:</strong> Job application buttons redirect to official employer career websites. Please review each employer's privacy policy when submitting your resume.</p>`
+        },
+        disclaimer: {
+          title: "Disclaimer & Terms of Use",
+          body: `<p><strong>No Recruitment Fees:</strong> NextRole is strictly an informational job aggregation portal. Neither NextRole nor genuine employers charge any fee for job applications or interviews.</p>
+                 <p><strong>Verification:</strong> While we verify every job posting prior to publishing, deadlines and vacancy counts are controlled by the respective hiring companies.</p>`
+        },
+        contact: {
+          title: "Contact NextRole",
+          body: `<p>Have a job opening to share, partnership inquiry, or feedback?</p>
+                 <p>• <strong>Instagram:</strong> @nextrole<br>• <strong>Facebook:</strong> NextRole Official<br>• <strong>Email:</strong> contact@nextrole-careers.example.com</p>`
+        }
+      };
+
+      const item = contentMap[type] || contentMap.about;
+      titleEl.textContent = item.title;
+      bodyEl.innerHTML = item.body;
+      document.getElementById("info-modal").classList.remove("hidden");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("info-modal").classList.add("hidden");
+    }
+
+    // 9. UTILITIES (Toast & XSS Escaping)
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bg = type === "success" ? "bg-slate-900 border-emerald-500/40" : "bg-blue-900 border-blue-400/40";
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border ${bg} transition-all transform translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === "success" ? "bg-emerald-400" : "bg-blue-300"}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Start app on load
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
