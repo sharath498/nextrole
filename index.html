@@ -161,6 +161,12 @@
                     <a href="#home" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-brand-50 transition-colors">Home</a>
                     <a href="#jobs" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-brand-50 transition-colors">Latest Jobs</a>
                     <a href="#categories" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-brand-50 transition-colors">Categories</a>
+                    <button onclick="openMatchModal()" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200/80 transition-colors flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Job Match Bot
+                    </button>
                     <button onclick="openSavedFilter()" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center gap-1.5">
                         Saved Jobs
                         <span id="navSavedBadge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-brand-600 rounded-full min-w-[20px]">0</span>
@@ -253,83 +259,72 @@
                         </svg>
                     </button>
                 </div>
-            </div>
-
-            <!-- Trust Stats Bar -->
-            <div class="mt-10 grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-6 border-t border-white/10 animate-fade-in-up" style="animation-delay: 0.32s;">
-                <div class="text-center">
-                    <div class="font-display font-bold text-xl sm:text-2xl text-white">100%</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Verified Links</div>
-                </div>
-                <div class="text-center border-x border-white/10">
-                    <div class="font-display font-bold text-xl sm:text-2xl text-white">Daily</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Fresh Updates</div>
-                </div>
-                <div class="text-center">
-                    <div class="font-display font-bold text-xl sm:text-2xl text-emerald-400">₹0 Fee</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Free to Apply</div>
+                <!-- Quick Job Profile Match CTA -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="openMatchModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold backdrop-blur-sm transition-all active:scale-95">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Skip scrolling? Let our <strong>Job Match Bot</strong> rank jobs for you &rarr;
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== CATEGORY FILTER CHIPS ==================== -->
-    <section id="categories" class="sticky top-16 sm:top-20 z-30 bg-white border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5" id="categoryChips">
-                <!-- Populated dynamically via JS -->
+    <!-- ==================== CATEGORY FILTER BAR ==================== -->
+    <section id="categories" class="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- Populated dynamically -->
             </div>
         </div>
     </section>
 
-    <!-- ==================== TWO-COLUMN MAIN CONTENT ==================== -->
+    <!-- ==================== MAIN CONTENT (JOBS + SIDEBAR) ==================== -->
     <main id="jobs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- ========== LEFT MAIN COLUMN (~70% -> 8 cols) ========== -->
+
+            <!-- ========== LEFT COLUMN: JOB LISTINGS (~70% -> 8 cols) ========== -->
             <div class="lg:col-span-8 space-y-6">
-                
-                <!-- Section Header -->
-                <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Listing Header & Sync Status -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200/80">
                     <div>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <h2 id="listHeading" class="font-display text-2xl font-bold text-slate-900">Latest Job Openings</h2>
+                            <h2 id="listHeading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Latest Job Openings</h2>
                             <span id="syncStatus" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
-                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span>
-                                Connecting...
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span> Syncing...
                             </span>
                         </div>
-                        <p class="text-sm text-slate-500 mt-0.5">Showing <span id="jobCount" class="font-semibold text-brand-600">0</span> active opportunities</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Showing <span id="jobCount" class="font-bold text-slate-800">0</span> active opportunities
+                        </p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button id="refreshBtn" onclick="loadJobsFromSheet(true)" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 bg-white border border-slate-200 hover:border-brand-200 px-3 py-1.5 rounded-lg transition-colors" title="Refresh live jobs from Google Sheet">
-                            <svg id="refreshIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            <span>Refresh</span>
-                        </button>
-                        <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-3.5 py-1.5 rounded-lg transition-colors">
+                        <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition-colors">
                             Clear Filters
                         </button>
+                        <button onclick="loadJobsFromSheet(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-all active:scale-95">
+                            <svg id="refreshIcon" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Refresh
+                        </button>
                     </div>
                 </div>
 
-                <!-- Jobs Grid Container -->
-                <div id="jobsContainer" class="space-y-5">
-                    <!-- Loading skeleton / Job cards dynamically injected here -->
-                </div>
+                <!-- Dynamic Job Cards Container -->
+                <div id="jobsContainer" class="space-y-4"></div>
 
                 <!-- Empty State -->
-                <div id="emptyState" class="hidden text-center py-16 px-6 bg-white rounded-2xl border border-slate-200">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-4">
-                        <svg class="w-8 h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </div>
-                    <h3 class="font-display text-lg font-bold text-slate-800">No matching jobs found</h3>
-                    <p class="text-slate-500 text-sm mt-1 max-w-sm mx-auto">Try a different keyword or switch category filters to browse all open roles.</p>
-                    <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
-                        View All Jobs
+                    <h3 class="font-display font-bold text-slate-800 text-base">No matching jobs found</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Try clearing your filters or searching with a different keyword.</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                        Show All Jobs
                     </button>
                 </div>
             </div>
@@ -617,6 +612,141 @@
     <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl">
     </div>
 
+    <!-- ==================== SMART JOB MATCH BOT MODAL ==================== -->
+    <div id="matchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeMatchModal()" class="absolute inset-0 bg-slate-900/65 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Card -->
+        <div class="relative w-full max-w-2xl max-h-[92vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-fade-in-up">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-4 p-6 pb-4 border-b border-slate-100 bg-gradient-to-r from-brand-900 to-slate-900 text-white">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-bold leading-tight">Quick Job Profile Match Bot</h2>
+                        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">Tell us what you're looking for & we'll instantly rank the best jobs for you.</p>
+                    </div>
+                </div>
+                <button onclick="closeMatchModal()" class="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close Match Modal">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Scrollable Body: Form -->
+            <div id="matchFormContainer" class="p-6 overflow-y-auto space-y-5 text-sm">
+                <form id="jobMatchForm" onsubmit="submitJobMatch(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Full Name *</label>
+                            <input id="matchName" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Email ID *</label>
+                            <input id="matchEmail" type="email" required placeholder="e.g. rahul@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Contact / WhatsApp No. *</label>
+                            <input id="matchPhone" type="tel" required placeholder="e.g. +91 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Country *</label>
+                            <input id="matchCountry" type="text" required value="India" placeholder="India" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">State *</label>
+                            <input id="matchState" type="text" required placeholder="e.g. Karnataka" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">City / Local Details</label>
+                            <input id="matchCity" type="text" placeholder="e.g. Bengaluru / Sulya" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Preferred Job Type *</label>
+                            <select id="matchJobType" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                                <option value="Any">Any (WFH / Hybrid / On-site)</option>
+                                <option value="Work From Home">Work From Home (Remote)</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="On-site">On-site / Office</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Experience Level *</label>
+                            <select id="matchExperience" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                                <option value="Fresher">Fresher (0 Years)</option>
+                                <option value="0-2 Years">0 - 2 Years</option>
+                                <option value="2+ Years">2+ Years Experienced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Educational Qualification *</label>
+                            <select id="matchEducation" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                                <option value="Any Graduate">Any Graduate (BA/BCom/BSc/BBA)</option>
+                                <option value="12th Pass">12th Pass / PUC</option>
+                                <option value="B.E / B.Tech / BCA / MCA">B.E / B.Tech / BCA / MCA</option>
+                                <option value="MBA / Post Graduate">MBA / Post Graduate</option>
+                                <option value="Diploma / Other">Diploma / Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Area of Interest *</label>
+                            <select id="matchInterest" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                                <option value="Work From Home">Work From Home</option>
+                                <option value="Freshers">Freshers / Entry Level</option>
+                                <option value="Banking">Banking & Finance</option>
+                                <option value="IT & Tech">IT & Tech</option>
+                                <option value="AI Training">AI Training</option>
+                                <option value="Customer Support">Customer Support</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Key Skills / Keywords (optional)</label>
+                        <input id="matchSkills" type="text" placeholder="e.g. Excel, Communication, Python, Tally, Amazon" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800">
+                    </div>
+
+                    <button type="submit" id="matchSubmitBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-500/25 transition-all active:scale-[0.98]">
+                        Find My Ranked Job Matches &rarr;
+                    </button>
+                    <p class="text-[11px] text-slate-400 text-center">100% Free. Your profile is saved securely so we can send matching daily job alerts.</p>
+                </form>
+            </div>
+
+            <!-- Results Container (Shown after submitting) -->
+            <div id="matchResultsContainer" class="hidden p-6 overflow-y-auto space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Top Ranked Matches for You</h3>
+                        <p id="matchSummaryText" class="text-xs text-slate-500 mt-0.5"></p>
+                    </div>
+                    <button onclick="resetMatchForm()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-3 py-1.5 rounded-lg transition-colors">
+                        Edit Profile
+                    </button>
+                </div>
+                <div id="matchResultsList" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
         // Published Google Sheet CSV URL (Next_roll -> Jobs tab)
@@ -844,6 +974,7 @@
         }
 
         function updateSyncBadge(status) {
+            if (!syncStatusEl) return;
             if (status === 'loading') {
                 syncStatusEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200';
                 syncStatusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span> Syncing...';
@@ -1343,8 +1474,146 @@
 
         // Close modal on Escape key
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeJobModal();
+            if (e.key === 'Escape') {
+                closeJobModal();
+                closeMatchModal();
+            }
         });
+
+        // ==================== SMART JOB MATCH BOT LOGIC ====================
+        function openMatchModal() {
+            const modal = document.getElementById('matchModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            // Pre-fill detected location if empty
+            if (visitorGeo.state !== 'Unknown' && !document.getElementById('matchState').value) {
+                document.getElementById('matchState').value = visitorGeo.state;
+            }
+            if (visitorGeo.city !== 'Unknown' && !document.getElementById('matchCity').value) {
+                document.getElementById('matchCity').value = visitorGeo.city;
+            }
+        }
+
+        function closeMatchModal() {
+            const modal = document.getElementById('matchModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function resetMatchForm() {
+            document.getElementById('matchFormContainer').classList.remove('hidden');
+            document.getElementById('matchResultsContainer').classList.add('hidden');
+        }
+
+        function scoreJobForProfile(job, profile) {
+            let score = 0;
+            const hay = `${job.company} ${job.title} ${job.category} ${job.location} ${job.degree} ${job.experience} ${job.description} ${job.tags.join(' ')}`.toLowerCase();
+
+            // Work mode preference (up to 30 pts)
+            if (profile.jobType === 'Any' || job.workMode.toLowerCase() === profile.jobType.toLowerCase()) {
+                score += 30;
+            } else if (profile.jobType === 'Work From Home' && hay.includes('remote')) {
+                score += 25;
+            }
+
+            // Area of interest / category match (up to 30 pts)
+            if (job.category.toLowerCase() === profile.interest.toLowerCase() || job.tags.some(t => t.toLowerCase() === profile.interest.toLowerCase())) {
+                score += 30;
+            } else if (hay.includes(profile.interest.toLowerCase())) {
+                score += 18;
+            }
+
+            // Education match (up to 20 pts)
+            const eduLower = profile.education.toLowerCase();
+            if (hay.includes('any graduate') || hay.includes('all graduates')) score += 15;
+            if (eduLower.includes('12th') && (hay.includes('12th') || hay.includes('puc'))) score += 20;
+            else if (eduLower.includes('b.tech') && (hay.includes('b.tech') || hay.includes('b.e') || hay.includes('bca') || hay.includes('mca') || hay.includes('it'))) score += 20;
+            else if (eduLower.includes('mba') && (hay.includes('mba') || hay.includes('post graduate'))) score += 20;
+            else if (hay.includes(eduLower.split(' ')[0])) score += 12;
+
+            // Experience match (up to 10 pts)
+            if (profile.experience === 'Fresher' && (hay.includes('fresher') || hay.includes('0') || hay.includes('entry'))) score += 10;
+            else if (profile.experience !== 'Fresher' && hay.includes('experienced')) score += 10;
+
+            // Location match (up to 5 pts)
+            if (profile.city && hay.includes(profile.city.toLowerCase())) score += 5;
+            else if (profile.state && hay.includes(profile.state.toLowerCase())) score += 3;
+
+            // Custom skill keywords match (up to 5 pts per keyword, capped)
+            if (profile.skills) {
+                const kwList = profile.skills.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+                let kwHits = 0;
+                kwList.forEach(kw => {
+                    if (hay.includes(kw)) kwHits++;
+                });
+                score += Math.min(kwHits * 5, 15);
+            }
+
+            return Math.min(score, 100);
+        }
+
+        function submitJobMatch(e) {
+            e.preventDefault();
+            const profile = {
+                event: 'job_match_profile',
+                name: document.getElementById('matchName').value.trim(),
+                email: document.getElementById('matchEmail').value.trim(),
+                phone: document.getElementById('matchPhone').value.trim(),
+                country: document.getElementById('matchCountry').value.trim(),
+                state: document.getElementById('matchState').value.trim(),
+                city: document.getElementById('matchCity').value.trim(),
+                jobType: document.getElementById('matchJobType').value,
+                experience: document.getElementById('matchExperience').value,
+                education: document.getElementById('matchEducation').value,
+                interest: document.getElementById('matchInterest').value,
+                skills: document.getElementById('matchSkills').value.trim(),
+                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+                referrer: document.referrer || 'Direct'
+            };
+
+            // Save candidate profile directly to Google Sheet via Apps Script Webhook
+            if (ANALYTICS_WEBHOOK_URL && !ANALYTICS_WEBHOOK_URL.includes('YOUR_APPS_SCRIPT')) {
+                fetch(ANALYTICS_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(profile)
+                }).catch(() => {});
+            }
+
+            // Rank all active jobs
+            const ranked = jobsData
+                .map(job => ({ job, score: scoreJobForProfile(job, profile) }))
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 6);
+
+            document.getElementById('matchSummaryText').textContent = `Showing top ${ranked.length} matches for ${profile.name} (${profile.interest} • ${profile.jobType}). Profile saved!`;
+
+            const listEl = document.getElementById('matchResultsList');
+            listEl.innerHTML = ranked.map(({ job, score }, idx) => `
+                <div class="p-4 rounded-2xl border border-slate-200 hover:border-brand-300 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white">#${idx + 1}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${score >= 70 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${score}% Match</span>
+                            <span class="text-xs font-bold text-brand-700">${escapeHtml(job.company)}</span>
+                        </div>
+                        <h4 class="font-display font-bold text-slate-900 text-sm truncate">${escapeHtml(job.title)}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(job.workMode)} • ${escapeHtml(job.salary)}</p>
+                    </div>
+                    <button onclick="closeMatchModal(); openJobModal('${job.id}')" class="shrink-0 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors">
+                        View & Apply &rarr;
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('matchFormContainer').classList.add('hidden');
+            document.getElementById('matchResultsContainer').classList.remove('hidden');
+            showToast('Profile saved! Here are your top ranked jobs.');
+        }
 
         // Start app
         init();
