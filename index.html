@@ -579,10 +579,10 @@
             </div>
             <div class="flex-1">
                 <h4 class="font-display font-bold text-slate-900 text-sm">Get Latest Job Updates</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Receive instant alerts for remote & fresher jobs from nextr_ole. Unsubscribe anytime.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Join our Telegram channel for instant alerts on remote & fresher jobs from nextr_ole. Free forever.</p>
                 <div class="flex items-center gap-2 mt-3">
                     <button onclick="dismissPushPrompt()" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Later</button>
-                    <button onclick="acceptPushPrompt()" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors">Yes, Notify Me</button>
+                    <button onclick="acceptPushPrompt()" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-white bg-[#0088cc] hover:bg-[#0077b5] transition-colors">Join Telegram</button>
                 </div>
             </div>
         </div>
@@ -1456,7 +1456,9 @@
 
         function acceptPushPrompt() {
             dismissPushPrompt();
-            showToast('Subscribed! Follow @nextr_ole on Instagram for daily alerts.');
+            trackEvent('social_click', 'Telegram', 'https://t.me/nextr_ole_jobs', 'Push Prompt');
+            window.open('https://t.me/nextr_ole_jobs', '_blank', 'noopener,noreferrer');
+            showToast('Opening @nextr_ole_jobs on Telegram!');
         }
 
         function dismissBottomAd() {
