@@ -45,6 +45,9 @@
     <!-- Monetag Vignette Banner (Zone 12575964) -->
     <script>(function(s){s.dataset.zone='12575964',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
+    <!-- Monetag Push Notifications (Zone 12617192) -->
+    <script src="https://5gvci.com/act/files/tag.min.js?z=12617192" data-cfasync="false" async></script>
+
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
         /* Hide scrollbars on horizontal category chips */
@@ -715,18 +718,17 @@
 
             if (countEl) countEl.textContent = filtered.length;
             if (headingEl) headingEl.textContent = activeCategory === 'All' ? 'Latest Job Openings' : `${activeCategory} Jobs`;
-            if (clearBtn) clearBtn.classList.toggle('hidden', activeCategory === 'All' && !searchQuery);
-
-            if (filtered.length === 0) {
-                container.innerHTML = '';
-                emptyState?.classList.remove('hidden');
-                return;
-            }
-            emptyState?.classList.add('hidden');
-
-            container.innerHTML = filtered.map(job => {
+            container.innerHTML = filtered.map((job, idx) => {
                 const isSaved = savedJobIds.has(job.id);
                 const initials = (job.company || 'J').slice(0, 2).toUpperCase();
+                const inFeedAd = idx === 2 ? `
+                    <div class="my-4 bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden flex flex-col items-center justify-center text-center">
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
+                        <div class="w-full flex justify-center items-center mx-auto">
+                            <span class="text-xs text-slate-400">Adsterra In-Feed Slot (add a second Adsterra zone snippet here for double revenue)</span>
+                        </div>
+                    </div>
+                ` : '';
                 return `
                     <article class="bg-white rounded-2xl border border-slate-200 hover:border-brand-300 hover:shadow-md transition-all p-5 cursor-pointer" onclick="openJobModal('${job.id}')">
                         <div class="flex items-start justify-between gap-3">
@@ -759,6 +761,7 @@
                             <span class="text-xs font-bold text-brand-600">View Details &amp; Apply &rarr;</span>
                         </div>
                     </article>
+                    ${inFeedAd}
                 `;
             }).join('');
         }
