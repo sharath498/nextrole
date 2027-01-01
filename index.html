@@ -210,16 +210,9 @@
                 </div>
             </div>
 
-            <!-- Mobile-Friendly Sponsored Slot (Centered cleanly ABOVE jobs) -->
-            <div class="mb-5 bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden flex flex-col items-center justify-center text-center">
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
-                <div id="container-76fd23189f24b2560b01ba9ea04fde90" class="w-full flex justify-center items-center mx-auto"></div>
-                <script async="async" data-cfasync="false" src="https://pl26099640.effectiveratecpm.com/76fd23189f24b2560b01ba9ea04fde90/invoke.js"></script>
-            </div>
-
             <!-- Jobs Container -->
             <div id="jobsContainer" class="space-y-4">
-                <!-- Dynamically rendered job cards -->
+                <!-- Dynamically rendered job cards (Adsterra Native Banner is injected strictly in-between after Job #3) -->
             </div>
 
             <!-- Empty State -->
@@ -722,11 +715,9 @@
                 const isSaved = savedJobIds.has(job.id);
                 const initials = (job.company || 'J').slice(0, 2).toUpperCase();
                 const inFeedAd = idx === 2 ? `
-                    <div class="my-4 bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden flex flex-col items-center justify-center text-center">
+                    <div id="inFeedAdsterraSlot" class="my-4 bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden flex flex-col items-center justify-center text-center">
                         <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
-                        <div class="w-full flex justify-center items-center mx-auto">
-                            <span class="text-xs text-slate-400">Adsterra In-Feed Slot (add a second Adsterra zone snippet here for double revenue)</span>
-                        </div>
+                        <div id="container-76fd23189f24b2560b01ba9ea04fde90" class="w-full flex justify-center items-center mx-auto"></div>
                     </div>
                 ` : '';
                 return `
@@ -764,6 +755,17 @@
                     ${inFeedAd}
                 `;
             }).join('');
+
+            // Load Adsterra Native Banner script strictly after the in-between container is in the DOM
+            const adSlot = document.getElementById('inFeedAdsterraSlot');
+            if (adSlot && !document.getElementById('adsterra-invoke-js')) {
+                const s = document.createElement('script');
+                s.id = 'adsterra-invoke-js';
+                s.async = true;
+                s.setAttribute('data-cfasync', 'false');
+                s.src = 'https://pl26099640.effectiveratecpm.com/76fd23189f24b2560b01ba9ea04fde90/invoke.js';
+                adSlot.appendChild(s);
+            }
         }
 
         // ===== FILTER & SEARCH HELPERS =====
