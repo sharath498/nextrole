@@ -212,6 +212,12 @@
                 <!-- Dynamically rendered job cards -->
             </div>
 
+            <!-- Mobile-Friendly Sponsored Slot (Visible without scrolling past 40 jobs) -->
+            <div class="mt-6 lg:hidden bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden text-center">
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
+                <div id="mobile-ad-slot"></div>
+            </div>
+
             <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-14 px-6 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
@@ -271,7 +277,7 @@
             <div class="bg-white border border-slate-200 rounded-2xl p-3 overflow-hidden text-center">
                 <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sponsored</span>
                 <div id="container-76fd23189f24b2560b01ba9ea04fde90"></div>
-                <script async="async" data-cfasync="false" src="//pl26099640.effectiveratecpm.com/76fd23189f24b2560b01ba9ea04fde90/invoke.js"></script>
+                <script async="async" data-cfasync="false" src="https://pl26099640.effectiveratecpm.com/76fd23189f24b2560b01ba9ea04fde90/invoke.js"></script>
             </div>
 
             <!-- Applicant Safety Notice -->
@@ -538,6 +544,15 @@
                 setTimeout(() => {
                     document.getElementById('pushPrompt')?.classList.remove('hidden');
                 }, 5000);
+            }
+
+            // On mobile, move the Adsterra container into view above the footer
+            if (window.innerWidth < 1024) {
+                const mobileSlot = document.getElementById('mobile-ad-slot');
+                const adEl = document.getElementById('container-76fd23189f24b2560b01ba9ea04fde90');
+                if (mobileSlot && adEl) {
+                    mobileSlot.appendChild(adEl);
+                }
             }
         });
 
